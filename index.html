@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo OpenCode</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:800px;margin:4rem auto;padding:0 1.5rem;line-height:1.6;background:#fafafa;color:#111}
+h1{font-size:2.5rem;margin-bottom:.5rem}
+code{background:#eee;padding:.1rem .4rem;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>🎉 Demo Publik dari OpenCode</h1>
+<p>Repo ini dibuat & di-push otomatis lewat <code>gh</code> CLI + Git oleh agent OpenCode.</p>
+<p>File ini: <code>index.html</code> — halaman statis sederhana.</p>
+<hr>
+<p><small>Deploy via GitHub Pages. Commit: <code id="sha">-</code></small></p>
+<script>
+fetch('https://api.github.com/repos/ochirame/opencode-demo-public/commits/main')
+ .then(r=>r.json()).then(d=>{document.getElementById('sha').textContent=d.sha.slice(0,7)})
+ .catch(()=>{});
+</script>
+</body>
+</html>
